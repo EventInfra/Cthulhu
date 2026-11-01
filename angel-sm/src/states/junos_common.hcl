@@ -471,6 +471,17 @@ state "JunosPoweroffVMHostConfirm" {
       line = "yes"
     }
   }
+  transition {
+    target = "JunosPoweroffClassicConfirm"
+    trigger {
+      type  = "string"
+      string = "syntax error, expecting <command>."
+    }
+    action {
+      type = "SendLine"
+      line = "request system power-off at now"
+    }
+  }
 }
 
 state "JunosWaitForPoweroff" {

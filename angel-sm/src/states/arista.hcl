@@ -78,10 +78,21 @@ state "AristaWipeStartupConfig" {
     }
   }
   transition {
-    target = "EndJob"
+    target = "AristaWipeStartupConfig"
     trigger {
       type = "string"
       string = "Booting flash"
+    }
+    action {
+      type = "SendControl"
+      char = "c"
+    }
+  }
+  transition {
+    target = "EndJob"
+    trigger {
+      type = "string"
+      string = "Starting new kernel"
     }
     action {
       type = "AddDeviceInfo"

@@ -1,12 +1,12 @@
 [Unit]
 Description=Octhulhu Agent
+ConditionPathExists=/etc/cthulhu/netbox.toml
 
 [Service]
 ExecStart=/usr/bin/octhulhu-agent -c /etc/cthulhu/octhulhu.toml daemon
 Environment="RUST_BACKTRACE=1"
 Restart=on-failure
 RestartSec=5s
-ConditionPathExists=/etc/cthulhu/netbox.toml
 
 [Install]
 WantedBy=multi-user.target

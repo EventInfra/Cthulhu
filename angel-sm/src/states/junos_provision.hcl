@@ -115,6 +115,35 @@ state "ProvisionJunos6" {
   }
 }
 
+state "ProvisionJunos72" {
+  transition {
+    target = "ProvisionJunos73"
+    trigger {
+      type  = "regex"
+      regex = "root(@[A-Za-z0-9\\-]+)?#"
+    }
+    action {
+      type = "SendLine"
+      line = "delete interfaces vme"
+    }
+  }
+}
+
+state "ProvisionJunos73" {
+  transition {
+    target = "ProvisionJunos71"
+    trigger {
+      type  = "regex"
+      regex = "root(@[A-Za-z0-9\\-]+)?#"
+    }
+    action {
+      type = "SendLine"
+      line = "commit full"
+    }
+  }
+}
+
+
 state "ProvisionJunos7" {
   transition {
     target = "ProvisionJunos71"
@@ -131,16 +160,13 @@ state "ProvisionJunos7" {
 
 state "ProvisionJunos71" {
   transition {
-    target = "ProvisionJunos8"
+    target = "ProvisionJunos72"
     trigger {
-      type  = "regex"
-      regex = "root(@[A-Za-z0-9\\-]+)?#"
-    }
-    action {
-      type = "SendLine"
-      line = "exit"
+      type   = "string"
+      string = "Family inet cannot be configured on me0 and vme at the same time"
     }
   }
+
   # Some switches exit out of the cli during this.
   transition {
     target = "ProvisionJunos9"
@@ -151,6 +177,18 @@ state "ProvisionJunos71" {
     action {
       type = "SendLine"
       line = ""
+    }
+  }
+
+  transition {
+    target = "ProvisionJunos8"
+    trigger {
+      type  = "regex"
+      regex = "root(@[A-Za-z0-9\\-]+)?#"
+    }
+    action {
+      type = "SendLine"
+      line = "exit"
     }
   }
 }
@@ -228,7 +266,7 @@ pvfail() {
   exit 1
 }
 
-while ! (ifconfig vme | grep -q inet); do echo "[BOOTSTRAP] Waiting for DHCP (1)..." ; sleep 1 ; done
+while ! ((ifconfig vme | grep -q inet) || (ifconfig me0 | grep -q inet)); do echo "[BOOTSTRAP] Waiting for DHCP (1)..." ; sleep 1 ; done
 while ! (ping -c 1 $PING_TGT); do echo "[BOOTSTRAP] Waiting for DHCP (2)..." ; sleep 1 ; done
 
 echo "[BOOTSTRAP] Waiting an extra 5 seconds..."

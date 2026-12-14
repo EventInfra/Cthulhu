@@ -150,6 +150,23 @@
                 type = lib.types.str;
               };
 
+              autoReload = lib.mkOption {
+                type = lib.types.submodule {
+                  options = {
+                    enable = lib.mkEnableOption "";
+                    snafuHost = lib.mkOption {
+                      type = lib.types.str;
+                    };
+                    deployHost = lib.mkOption {
+                      type = lib.types.str;
+                    };
+                    pingTarget = lib.mkOption {
+                      type = lib.types.str;
+                    };
+                  };
+                };
+              };
+
               modelOSMappings = lib.mkOption {
                 type = lib.types.listOf (
                   lib.types.submodule {

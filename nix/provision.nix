@@ -10,16 +10,27 @@ in
 {
   config = lib.mkIf cfg.enable {
     environment.etc."cthulhu/provision.toml" = {
-      source = pkgs.writers.writeTOML "provision.toml" {
-        config_server = cfg.configServer;
-        ntp_server = cfg.ntpServer;
+      source = pkgs.writers.writeTOML "provision.toml" (
+        lib.mkMerge [
+          {
+            config_server = cfg.configServer;
+            ntp_server = cfg.ntpServer;
 
-        Web = {
-          listen_address = cfg.listenAddress;
-        };
+            Web = {
+              listen_address = cfg.listenAddress;
+            };
 
-        ModelOSMapping = cfg.modelOSMappings;
-      };
+            ModelOSMapping = cfg.modelOSMappings;
+          }
+          (lib.mkIf cfg.autoReload.enable {
+            AutoReload = {
+              snafu_host = cfg.autoReload.snafuHost;
+              deploy_host = cfg.autoReload.deployHost;
+              ping_target = cfg.autoReload.pingTarget;
+            };
+          })
+        ]
+      );
     };
 
     systemd.services."cthulhu-provision" = {

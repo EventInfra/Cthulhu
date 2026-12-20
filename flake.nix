@@ -69,6 +69,8 @@
             nativeBuildInputs = with pkgs; [
               graphviz
               cargo
+              nil
+              nixfmt
             ];
           };
         };

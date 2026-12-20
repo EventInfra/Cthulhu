@@ -7,5 +7,6 @@
     ./angel.nix
     ./octhulhu.nix
     ./provision.nix
+    ./netbox.nix
   ];
 }

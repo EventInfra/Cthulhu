@@ -39,6 +39,30 @@
           };
         };
 
+        netbox = {
+          enable = lib.mkEnableOption "";
+          package = lib.mkOption {
+            default = pkgs.cthulhu-netbox;
+            type = lib.types.package;
+          };
+          url = lib.mkOption {
+            default = "https://netbox.example.com";
+            type = lib.types.str;
+          };
+          token = lib.mkOption {
+            default = "";
+            type = lib.types.str;
+          };
+          targetStatus = lib.mkOption {
+            default = "";
+            type = lib.types.str;
+          };
+          mqttId = lib.mkOption {
+            default = "N1";
+            type = lib.types.nullOr lib.types.str;
+          };
+        };
+
         angel = lib.mkOption {
           type = lib.types.attrsOf (
             lib.types.submodule {

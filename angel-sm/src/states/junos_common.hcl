@@ -164,6 +164,10 @@ state "JunosHappyCli" {
       string = "Retry connection attempts ? [yes,no] (yes)"
     }
     action {
+      type = "Delay"
+      duration = 10
+    }
+    action {
       type = "SendLine"
       line = "yes"
     }

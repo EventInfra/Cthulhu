@@ -28,6 +28,13 @@ async fn main() -> color_eyre::Result<()> {
 
     info!("{config:?}");
 
+    let mut smb = StateMachineBuilder::new();
+    smb.load_builtin_state_files()?;
+    for id in config.active_states.iter() {
+        smb.activate_state_file(id)?;
+    }
+    let sm = smb.build()?;
+
     let (tx, mut rx) = mpsc::channel(100);
     let mqtt_sender = if let Some(hconfig) = config.heaven.as_ref() {
         create_mqtt_sender_from_config(hconfig, tx).await?
@@ -40,13 +47,6 @@ async fn main() -> color_eyre::Result<()> {
     let port = wrap_mqtt_serial_log(port, mqtt_sender.clone()).await?;
     let (port, rawlog_target) = wrap_raw_serial_log(port).await?;
     let mut p = SwitchExpect::new(port, None);
-
-    let mut smb = StateMachineBuilder::new();
-    smb.load_builtin_state_files()?;
-    for id in config.active_states.iter() {
-        smb.activate_state_file(id)?;
-    }
-    let sm = smb.build()?;
 
     let mut job = ActiveJob::create(
         mqtt_sender.clone(),

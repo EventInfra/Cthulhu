@@ -368,7 +368,7 @@ state "ModernJunosAnswerZeroize" {
     target = "ModernJunosAwaitZeroizeFinish"
     trigger {
       type = "string"
-      string = "Erase all data, including configuration and log files?"
+      string = "Erase all data, including configuration and log files"
     }
     action {
       type = "SendLine"

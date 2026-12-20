@@ -19,13 +19,26 @@ echo "[PROVISION-S2-UPGRADE] Performing storage cleanup..."
 echo -e "request system storage cleanup\nyes" | cli
 echo 'request system snapshot delete snap*' | cli
 
+export OS_VERSION="$(sysctl kern.osrelease | awk '{ print $2 }')"
+export SKU="$(sysctl hw.product.model | awk '{ print $2 }')"
+if [ "x$SKU" == "xpvi-model" ]; then
+  echo "[PROVISION-S2-UPGRADE] Using alternate OS detection..."
+  export SKU="$(sysctl hw.product.pvi_model | awk '{ print $2 }')"
+  export OS_VERSION="$(echo "show version" | cli | grep "Junos:" | awk '{ print $2 }')"
+fi
+
 echo "[PROVISION-S2-UPGRADE] Upgrading OS image..."
 if sysctl hw.product.pvi_model 2>/dev/null | grep -q "hw.product.pvi_model: ex2300" ; then
   fetch -o /.mount/tmp/ex2300c-image.tgz "{{base_url}}/provision/juniper/jinstall/{{target_jinstall}}"
   echo "request system software add /.mount/tmp/ex2300c-image.tgz no-copy no-validate force unlink" | cli > /tmp/update.log
 else
-  echo "request system software add no-validate no-copy {{base_url}}/provision/juniper/jinstall/{{target_jinstall}}" | cli > /tmp/update.log
+  if echo "$SKU" | grep -q "qfx"; then
+    echo "request system software add no-validate no-copy {{base_url}}/provision/juniper/jinstall/{{target_jinstall}} force-host" | cli > /tmp/update.log
+  else
+    echo "request system software add no-validate no-copy {{base_url}}/provision/juniper/jinstall/{{target_jinstall}}" | cli > /tmp/update.log
+  fi
 fi
+
 
 echo "[PROVISION-S2-UPGRADE] Upgrade log:"
 cat /tmp/update.log

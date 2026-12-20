@@ -266,7 +266,7 @@ pvfail() {
   exit 1
 }
 
-while ! ((ifconfig vme | grep -q inet) || (ifconfig me0 | grep -q inet)); do echo "[BOOTSTRAP] Waiting for DHCP (1)..." ; sleep 1 ; done
+while ! (ifconfig vme | grep -q inet); do echo "[BOOTSTRAP] Waiting for DHCP (1)..." ; sleep 1 ; done
 while ! (ping -c 1 $PING_TGT); do echo "[BOOTSTRAP] Waiting for DHCP (2)..." ; sleep 1 ; done
 
 echo "[BOOTSTRAP] Waiting an extra 5 seconds..."

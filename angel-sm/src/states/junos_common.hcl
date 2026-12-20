@@ -165,7 +165,7 @@ state "JunosHappyCli" {
     }
     action {
       type = "Delay"
-      duration = 10
+      duration = 30
     }
     action {
       type = "SendLine"

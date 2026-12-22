@@ -237,6 +237,10 @@ state "ModernJunosEvo4" {
       string = "Retry connection attempts ? [yes,no]"
     }
     action {
+      type = "Delay"
+      duration = 30
+    }
+    action {
       type = "SendLine"
       line = "yes"
     }

@@ -407,8 +407,19 @@ state "ModernJunosAwaitZeroizeFinish" {
   transition {
     target = "ModernJunosAwaitZeroizeFinish2"
     trigger {
-      type = "string"
+      type   = "string"
       string = "mgd: warning: activating factory configuration"
+    }
+  }
+  transition {
+    target = "ModernJunosAnswerZeroize"
+    trigger {
+      type = "string"
+      string = "error: the command-handler subsystem is not responding"
+    }
+    action {
+      type = "Delay"
+      duration = 10
     }
   }
 }

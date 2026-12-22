@@ -404,6 +404,14 @@ state "ModernJunosAwaitZeroizeFinish" {
       regex = "FreeBSD/[AaipP]"
     }
   }
+  # Junos EVO
+  transition {
+    target = "ModernJunosAwaitZeroizeFinish2"
+    trigger {
+      type = "string"
+      string = "Warning - Empty root password found"
+    }
+  }
   transition {
     target = "ModernJunosAwaitZeroizeFinish2"
     trigger {

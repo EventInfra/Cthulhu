@@ -43,6 +43,21 @@ state "ProvisionJunos2" {
       line = "set system root-authentication plain-text-password"
     }
   }
+  transition {
+    target = "ProvisionJunos2"
+    trigger {
+      type  = "string"
+      string = "error: unknown command: configure"
+    }
+    action {
+      type = "Delay"
+      duration = 30
+    }
+    action {
+      type = "SendLine"
+      line = "configure"
+    }
+  }
 }
 
 state "ProvisionJunos3" {

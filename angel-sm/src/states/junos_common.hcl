@@ -23,6 +23,13 @@ state "JunosLogin" {
     target = "JunosEnterHappyCli"
     trigger {
       type   = "string"
+      string = "root@re0:~#"
+    }
+  }
+  transition {
+    target = "JunosEnterHappyCli"
+    trigger {
+      type   = "string"
       string = "root@:LC:0%"
     }
     action {
@@ -94,7 +101,7 @@ state "JunosEnterHappyCli2" {
     target = "JunosEnterHappyCli3"
     trigger {
       type  = "regex"
-      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|:~)"
+      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|[A-Za-z0-9\\-]*:~)"
     }
     action {
       type = "SendLine"
@@ -108,7 +115,7 @@ state "JunosEnterHappyCli3" {
     target = "JunosEnterHappyCli4"
     trigger {
       type  = "regex"
-      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|:~)"
+      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|[A-Za-z0-9\\-]*:~)"
     }
     action {
       type = "SendLine"
@@ -122,7 +129,7 @@ state "JunosEnterHappyCli4" {
     target = "JunosEnterHappyCli5"
     trigger {
       type  = "regex"
-      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|:~)"
+      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|[A-Za-z0-9\\-]*:~)"
     }
     action {
       type = "SendLine"
@@ -147,7 +154,7 @@ state "JunosEnterHappyCli5" {
     target = "JunosHappyCli"
     trigger {
       type  = "regex"
-      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|:~)"
+      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|[A-Za-z0-9\\-]*:~)"
     }
     action {
       type = "SendLine"
@@ -365,7 +372,7 @@ state "JunosPoweroff2" {
     target = "JunosPoweroff3"
     trigger {
       type  = "regex"
-      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|:~)"
+      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|[A-Za-z0-9\\-]*:~)"
     }
     action {
       type = "SendLine"
@@ -379,7 +386,7 @@ state "JunosPoweroff3" {
     target = "JunosPoweroffClassic"
     trigger {
       type  = "regex"
-      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|:~)"
+      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|[A-Za-z0-9\\-]*:~)"
     }
     action {
       type = "SendLine"

@@ -5,6 +5,8 @@ pfail() {
         exit 1
 }
 
+NEXEC=`if [ -f /etc/os-release ]; then echo "ip vrf exec vrf0" ; else echo "" ; fi`
+
 echo "[PROVISION-S2-UPGRADE] Configuring NTP..."
 {
   echo "configure"
@@ -29,7 +31,7 @@ fi
 
 echo "[PROVISION-S2-UPGRADE] Upgrading OS image..."
 if sysctl hw.product.pvi_model 2>/dev/null | grep -q "hw.product.pvi_model: ex2300" ; then
-  fetch -o /.mount/tmp/ex2300c-image.tgz "{{base_url}}/provision/juniper/jinstall/{{target_jinstall}}"
+  $NEXEC fetch -o /.mount/tmp/ex2300c-image.tgz "{{base_url}}/provision/juniper/jinstall/{{target_jinstall}}"
   echo "request system software add /.mount/tmp/ex2300c-image.tgz no-copy no-validate force unlink" | cli > /tmp/update.log
 else
   if echo "$SKU" | grep -q "qfx"; then

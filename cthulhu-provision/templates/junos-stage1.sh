@@ -5,6 +5,8 @@ pfail() {
         exit 1
 }
 
+NEXEC=`if [ -f /etc/os-release ]; then echo "ip vrf exec vrf0" ; else echo "" ; fi`
+
 echo "[PROVISION-S1] Entered main."
 export OS_VERSION="$(sysctl kern.osrelease | awk '{ print $2 }')"
 export SKU="$(sysctl hw.product.model | awk '{ print $2 }')"
@@ -16,6 +18,6 @@ fi
 echo "[PROVISION-S1] Detected JunOS version: $OS_VERSION"
 echo "[PROVISION-S1] Detected SKU: $SKU"
 echo "[PROVISION-S1] Downloading second stage..."
-fetch -o /tmp/provision-stage2.sh "{{base_url}}/provision/juniper/stage2.sh?sku=$SKU&junos=$OS_VERSION" || pfail
+$NEXEC fetch -o /tmp/provision-stage2.sh "{{base_url}}/provision/juniper/stage2.sh?sku=$SKU&junos=$OS_VERSION" || pfail
 echo "[PROVISION-S1] Chaining into second stage..."
 sh /tmp/provision-stage2.sh

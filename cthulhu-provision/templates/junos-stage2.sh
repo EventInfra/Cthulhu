@@ -10,6 +10,8 @@ pfail() {
 
 echo '[PROVISION-S2] Provisioning start!'
 
+NEXEC=`if [ -f /etc/os-release ]; then echo "ip vrf exec vrf0" ; else echo "" ; fi`
+
 find_version() {
   echo "show system snapshot media internal | find $1 | display xml" | cli | grep -v "version>ex-" | grep "package-version" | awk -F'>' '{print $2}' | awk -F'<' '{print $1}' | awk 'NR==1{print}'
 }
@@ -38,7 +40,7 @@ echo '[PROVISION-S2] VCP ports complete!'
 {% if autoreload %}
 for f in autoreload.cron autoreload.sh ; do
         echo "[PROVISION-S2] Retrieving $f..."
-        fetch -o /var/tmp/$f "{{base_url}}/provision/juniper/assets/$f" || pfail
+        $NEXEC fetch -o /var/tmp/$f "{{base_url}}/provision/juniper/assets/$f" || pfail
         if [[ "$f" = *.sh ]]; then
           chmod +x "$f"
         fi
@@ -48,7 +50,7 @@ done
 SERIALNO=`sysctl hw.chassis.serialid | awk '{ print $2 }'`
 echo "[PROVISION-S2] Detected serial number: $SERIALNO"
 echo "[PROVISION-S2] Fetching config file..."
-fetch -o $CONFIG_FILE "{{base_url}}/configuration/juniper/$SERIALNO" || pfail
+$NEXEC fetch -o $CONFIG_FILE "{{base_url}}/configuration/juniper/$SERIALNO" || pfail
 chmod 644 $CONFIG_FILE
 
 echo "[PROVISION-S2] Checking config file..."

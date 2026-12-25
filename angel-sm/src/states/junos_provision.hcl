@@ -104,7 +104,7 @@ state "ProvisionJunos5" {
 
 state "ProvisionJunos51" {
   transition {
-    target = "ProvisionJunos6"
+    target = "ProvisionJunos52"
     trigger {
       type  = "regex"
       regex = "root(@[A-Za-z0-9\\-]+)?#"
@@ -112,6 +112,20 @@ state "ProvisionJunos51" {
     action {
       type = "SendLine"
       line = "set interfaces me0 unit 0 family inet dhcp"
+    }
+  }
+}
+
+state "ProvisionJunos52" {
+  transition {
+    target = "ProvisionJunos6"
+    trigger {
+      type  = "regex"
+      regex = "root(@[A-Za-z0-9\\-]+)?#"
+    }
+    action {
+      type = "SendLine"
+      line = "set interfaces re0:mgmt-0 unit 0 family inet dhcp"
     }
   }
 }
@@ -281,8 +295,10 @@ pvfail() {
   exit 1
 }
 
-while ! (ifconfig vme | grep -q inet); do echo "[BOOTSTRAP] Waiting for DHCP (1)..." ; sleep 1 ; done
-while ! (ping -c 1 $PING_TGT); do echo "[BOOTSTRAP] Waiting for DHCP (2)..." ; sleep 1 ; done
+NEXEC=`if [ -f /etc/os-release ]; then echo "ip vrf exec vrf0" ; else echo "" ; fi`
+
+while ! ((ifconfig vme | grep -q inet) || (ifconfig vmb0 | grep -q inet)); do echo "[BOOTSTRAP] Waiting for DHCP (1)..." ; sleep 1 ; done
+while ! ($NEXEC ping -c 1 $PING_TGT); do echo "[BOOTSTRAP] Waiting for DHCP (2)..." ; sleep 1 ; done
 
 echo "[BOOTSTRAP] Waiting an extra 5 seconds..."
 sleep 5
@@ -292,7 +308,7 @@ EOT
     }
     action {
       type = "Send"
-      text = "fetch -o /tmp/provision.sh \""
+      text = "$NEXEC fetch -o /tmp/provision.sh \""
     }
     action {
       type = "SendConfigValue"

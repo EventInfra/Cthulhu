@@ -187,7 +187,7 @@ state "ProvisionJunos71" {
     target = "ProvisionJunos9"
     trigger {
       type  = "regex"
-      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|:~)"
+      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|.*:~)"
     }
     action {
       type = "SendLine"
@@ -227,7 +227,7 @@ state "ProvisionJunos9" {
     target = "ProvisionJunos10"
     trigger {
       type  = "regex"
-      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|:~)"
+      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|.*:~)"
     }
     action {
       type = "Send"
@@ -249,7 +249,7 @@ state "ProvisionJunos10" {
     target = "ProvisionJunos11"
     trigger {
       type  = "regex"
-      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|:~)"
+      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|.*:~)"
     }
     action {
       type = "SendLine"
@@ -325,7 +325,7 @@ state "ProvisionJunos11" {
     target = "ProvisionJunosRunning"
     trigger {
       type  = "regex"
-      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|:~)"
+      regex = "root@(?:[A-Za-z0-9\\-]*:[A-Z]+:0%|.*:~)"
     }
     action {
       type = "SendLine"

@@ -48,6 +48,9 @@ done
 {% endif %}
 
 SERIALNO=`sysctl hw.chassis.serialid | awk '{ print $2 }'`
+if [ -z "$SERIALNO" ]; then
+  SERIALNO=`echo "show chassis hardware" | cli | grep Chassis | awk '{ print $2 }'`
+fi
 echo "[PROVISION-S2] Detected serial number: $SERIALNO"
 echo "[PROVISION-S2] Fetching config file..."
 $NEXEC fetch -o $CONFIG_FILE "{{base_url}}/configuration/juniper/$SERIALNO" || pfail

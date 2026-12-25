@@ -28,6 +28,12 @@ if [ "x$SKU" == "xpvi-model" ]; then
   export SKU="$(sysctl hw.product.pvi_model | awk '{ print $2 }')"
   export OS_VERSION="$(echo "show version" | cli | grep "Junos:" | awk '{ print $2 }')"
 fi
+if [ -z "$SKU" ]; then
+  SKU=`echo "show chassis hardware" | cli | grep Chassis | awk '{ print $3 }'`
+fi
+if [ -z "$OS_VERSION" ]; then
+  OS_VERSION=`echo "show version" | cli | grep Junos: | awk '{ print $2 }'`
+fi
 
 echo "[PROVISION-S2-UPGRADE] Upgrading OS image..."
 if sysctl hw.product.pvi_model 2>/dev/null | grep -q "hw.product.pvi_model: ex2300" ; then

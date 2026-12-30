@@ -79,9 +79,23 @@ state "SwitchDetect" {
       string = "CBEP_P_SUM1_00.15.01"
     }
   }
+  transition {
+    target = "ModernJunosQFXBypass"
+    trigger {
+      type   = "string"
+      string = "CICL_P_BUG1"
+    }
+  }
 }
 
 state "ModernJunosWaitForBootloader" {
+  transition {
+    target = "ModernJunosQFXBypass"
+    trigger {
+      type   = "string"
+      string = "CICL_P_BUG1"
+    }
+  }
   transition {
     target = "ModernJunosEvo1"
     trigger {
